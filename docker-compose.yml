@@ -1,0 +1,11 @@
+services:
+  markdown-viewer:
+    build: .
+    image: markdown-viewer:latest
+    ports:
+      # Host port defaults to 3847 (uncommon). Container always listens on PORT.
+      - "${PORT:-3847}:${PORT:-3847}"
+    environment:
+      PORT: "${PORT:-3847}"
+      HOSTNAME: "0.0.0.0"
+    restart: unless-stopped
